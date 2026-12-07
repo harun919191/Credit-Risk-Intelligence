@@ -1,0 +1,50 @@
+{
+  "request_id": "95fc86e8-f1b2-44f2-82b6-e8f4f47c3e43",
+  "assessment_id": "09f522ef-e353-4436-92fd-829a0c745b9e",
+  "mode": "manual",
+  "bundle_id": "lr-f4-academic-prototype-v1",
+  "contract_id": "f4-academic-prototype-v1",
+  "policy_id": "lr-f4-oof2013-review10-v1",
+  "probability": 0.1866475536520829,
+  "predicted_class": 1,
+  "threshold": 0.1689259366005255,
+  "explanation": {
+    "explainer_id": "exact-f4-probability-v1",
+    "background_id": "development-2013-128-seed20261017-v1",
+    "output_scale": "final_probability",
+    "base_value": 0.12438062388332555,
+    "output_value": 0.1866475536520829,
+    "contributions": [
+      {
+        "feature": "annual_inc",
+        "value": 0.012620691084701147
+      },
+      {
+        "feature": "emp_length",
+        "value": 0.02858218262337385
+      },
+      {
+        "feature": "home_ownership",
+        "value": 0.01953552170238797
+      },
+      {
+        "feature": "purpose",
+        "value": 0.00152853435829442
+      }
+    ],
+    "reconstruction_tolerance": 1e-10,
+    "contract_id": "f4-academic-prototype-v1",
+    "contract_sha256": "547411f8a7157cec6ff845ff862f061df30024f127a3b6f969919dd2de824e24"
+  },
+  "saved": false,
+  "warnings": [
+    "Persistence is disabled; no saved assessment or restart-safe retry recovery."
+  ],
+  "limitations": [
+    "Provisional localhost academic prototype using historical Lending Club outcomes; not production or real-customer processing.",
+    "Human review support only. Class 1 means flagged for analyst review, not lending rejection; class 0 is not lending approval.",
+    "Currency is provisional historical USD pending source/licence/snapshot verification.",
+    "The 2013-derived nominal 10% policy is a fixed threshold, not a guarantee of future review volume.",
+    "Uncalibrated historical probability and empirical marginal-background Shapley attribution; no causal or fairness claim."
+  ]
+}

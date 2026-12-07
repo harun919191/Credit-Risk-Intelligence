@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:m31882:f6-manual-proposed-v0",
+  "title": "F6 manual predictors - proposal only, not an approved runtime contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["annual_inc", "emp_length", "home_ownership", "purpose", "loan_amnt", "dti"],
+  "properties": {
+    "annual_inc": {"type": "number", "exclusiveMinimum": 0, "description": "Finite positive JSON number. Self-reported annual registration income, provisional historical USD. Reject strings, booleans, null and nonfinite representations. No universal income maximum established."},
+    "emp_length": {"type": ["string", "null"], "enum": ["< 1 year", "1 year", "2 years", "3 years", "4 years", "5 years", "6 years", "7 years", "8 years", "9 years", "10+ years", null], "description": "Exact band or explicit null for unknown; proposed mapping to historical __MISSING__, never zero tenure. No string aliases."},
+    "home_ownership": {"type": "string", "enum": ["MORTGAGE", "OWN", "RENT"], "description": "Trained codes only; reject OTHER, unsupported case/spacing and all silent remappings."},
+    "purpose": {"type": "string", "enum": ["car", "credit_card", "debt_consolidation", "home_improvement", "house", "major_purchase", "medical", "moving", "other", "renewable_energy", "small_business", "vacation", "wedding"], "description": "Exact trained purpose code; unsupported purposes must not be coerced to other."},
+    "loan_amnt": {"type": "number", "exclusiveMinimum": 0, "description": "Finite positive JSON number, provisional historical USD. Proposed final accepted amount immediately before funding, not automatically the original request or funded amount. Historical listed-value capture timing remains unverified. No universal maximum, integer or multiple-of-25 rule inferred from observations."},
+    "dti": {"type": "number", "minimum": 0, "description": "Finite nonnegative JSON number in PERCENT units: 18.5 means 18.5%, not fraction 0.185 for that ratio. Directly entered historical-style eligible existing monthly debt / self-reported monthly income, excluding mortgage and requested loan, subject to component/source verification. Zero is valid; unknown/null is rejected. No automatic percent/fraction detection or conversion and no universal cap inferred."}
+  },
+  "x-contract-status": "PROPOSAL_ONLY_NOT_APPROVED_NOT_REGISTERED_NOT_SERVABLE",
+  "x-ordered-predictors": ["annual_inc", "emp_length", "home_ownership", "purpose", "loan_amnt", "dti"],
+  "x-currency": "provisional historical USD; source verification pending",
+  "x-unit-declaration": "Future form must label monetary fields USD provisional and DTI percent. 0.185 is a possible 0.185% value, not automatically an error or an alias for 18.5%.",
+  "x-parser-requirements": ["Reject duplicate JSON keys, nonfinite numbers and numeric strings/booleans", "All six fields required; only employment null permitted", "Preserve source predictor order when building the model frame", "JSON Schema alone is insufficient to enforce finiteness against nonstandard JSON parsers"],
+  "x-supported-domain-gate": {
+    "status": "PENDING_EXPLICIT_APPROVAL_BEFORE_ANY_F6_SERVING",
+    "proposal": "Use the verified 2013 numeric training envelopes as a conservative initial research support screen; values outside them should produce an unsupported-domain state until an explicit evidence-based policy permits extrapolation. These envelopes are NOT universal lending limits. Exact observed bounds are recorded separately in reproduction evidence and the contract report.",
+    "structural_validity_is_not_model_support": true,
+    "no_winsorisation_clipping_or_silent_imputation_of_manual_numerics": true
+  },
+  "x-future-calculated-dti": "Not implemented. A future calculated-DTI mode needs separately approved numerator obligations, payment schedules, income basis, snapshot timing, units, exclusions, zero-income handling and consistency checks. Do not add the requested loan payment or mortgage, or derive DTI from loan amount, to emulate this historical field.",
+  "x-excluded-inputs": ["loan_status", "issue_d", "outcomes", "threshold", "calibration", "currency_override", "arbitrary_extra_fields"],
+  "x-no-runtime-approval": true
+}

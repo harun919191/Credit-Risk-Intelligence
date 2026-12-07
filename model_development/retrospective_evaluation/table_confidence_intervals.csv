@@ -1,0 +1,27 @@
+analysis,metric,lower_95,upper_95,resamples,seed,method,estimate
+A_F6,F6_roc_auc,0.6017949557975405,0.6155584204660045,2000,42,outcome-stratified percentile; paired within common population,0.6087534515653289
+A_F6,F6_average_precision,0.19754097552840347,0.20854727373841445,2000,42,outcome-stratified percentile; paired within common population,0.20269104419059691
+A_F6,F6_recall,0.17493150684931508,0.19273972602739725,2000,42,outcome-stratified percentile; paired within common population,0.18383561643835616
+A_F6,F6_precision,0.22192134180905385,0.2416389837101923,2000,42,outcome-stratified percentile; paired within common population,0.2319792566983578
+A_F6,F6_f1,0.19582367446298682,0.21417800526021522,2000,42,outcome-stratified percentile; paired within common population,0.20512036683225066
+A_F6,F6_brier,0.12244110676404318,0.12302505263417766,2000,42,outcome-stratified percentile; paired within common population,0.12273991625801779
+B_F4,F4_roc_auc,0.5856912562825523,0.5990081865715011,2000,42,outcome-stratified percentile; paired within common population,0.5923212531434447
+B_F4,F4_average_precision,0.18917746992502596,0.19885648250477486,2000,42,outcome-stratified percentile; paired within common population,0.19377576335707122
+B_F4,F4_recall,0.14703208208858293,0.16235874788933627,2000,42,outcome-stratified percentile; paired within common population,0.15482530198727107
+B_F4,F4_precision,0.2126924473842377,0.23270666021337993,2000,42,outcome-stratified percentile; paired within common population,0.22288706058339566
+B_F4,F4_f1,0.1743512854156179,0.19083793264499094,2000,42,outcome-stratified percentile; paired within common population,0.18272399785391277
+B_F4,F4_brier,0.1253638675680843,0.12585071124594852,2000,42,outcome-stratified percentile; paired within common population,0.1256106119950862
+C_common,F6_roc_auc,0.6019607149801458,0.6154413539009255,2000,42,outcome-stratified percentile; paired within common population,0.6087534515653289
+C_common,F6_average_precision,0.19752692991838774,0.20835169707535925,2000,42,outcome-stratified percentile; paired within common population,0.20269104419059691
+C_common,F6_recall,0.1747945205479452,0.19274315068493147,2000,42,outcome-stratified percentile; paired within common population,0.18383561643835616
+C_common,F6_precision,0.2220131992850789,0.2416915687216918,2000,42,outcome-stratified percentile; paired within common population,0.2319792566983578
+C_common,F6_f1,0.1957948092174492,0.2140290688857844,2000,42,outcome-stratified percentile; paired within common population,0.20512036683225066
+C_common,F6_brier,0.12246062387379815,0.12302519559789535,2000,42,outcome-stratified percentile; paired within common population,0.12273991625801779
+C_common,F4_roc_auc,0.5840996296334262,0.597876467716092,2000,42,outcome-stratified percentile; paired within common population,0.5911740399362926
+C_common,F4_average_precision,0.18524455950824434,0.19483349484114718,2000,42,outcome-stratified percentile; paired within common population,0.1898473354362359
+C_common,F4_recall,0.14164383561643837,0.15808561643835614,2000,42,outcome-stratified percentile; paired within common population,0.14972602739726026
+C_common,F4_precision,0.2072399053198762,0.22808717184857216,2000,42,outcome-stratified percentile; paired within common population,0.21742590013924806
+C_common,F4_f1,0.16822278643381214,0.18644732337057487,2000,42,outcome-stratified percentile; paired within common population,0.17733430680619777
+C_common,F4_brier,0.12335432953554562,0.12385070626575408,2000,42,outcome-stratified percentile; paired within common population,0.12359339592795028
+C_common,difference_F6_minus_F4_roc_auc,0.014043547783118152,0.021130110238672072,2000,42,outcome-stratified percentile; paired within common population,0.017579411629036312
+C_common,difference_F6_minus_F4_average_precision,0.010288635818633277,0.015439319007010342,2000,42,outcome-stratified percentile; paired within common population,0.012843708754361027

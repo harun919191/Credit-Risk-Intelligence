@@ -1,0 +1,23 @@
+{
+  "seed": 20261015,
+  "outer_folds": 3,
+  "inner_calibration_folds": 3,
+  "inner_seed": 20261016,
+  "variants": ["unweighted", "weighted"],
+  "weighting": {"LogisticRegression": "balanced", "RandomForest": "balanced_subsample", "XGBoost": "training_partition_negative_count / training_partition_positive_count"},
+  "threshold_policies": ["fixed_0.5", "review_5pct", "review_10pct", "max_F2"],
+  "capacity_targets": [0.05, 0.10],
+  "capacity_rule": "Among unique 2013 OOF scores, choose threshold with closest observed flagged fraction to target; ties choose higher threshold. Include every score tied at threshold using >=. No 2014 percentile recalculation.",
+  "f2_rule": "Maximise 5TP/(5TP+4FN+FP) over unique 2013 OOF scores. Numerical ties within 1e-12 choose higher threshold.",
+  "calibration_candidate_rule": "For each feature set choose the weighted algorithm with greatest raw 2013 OOF average precision; tie within 1e-12 breaks by baseline model order LR, RF, XGBoost. This chooses a bounded calibration experiment, not a final model.",
+  "calibration_trigger": "Evaluate one sigmoid experiment for that candidate only if its OOF Brier score exceeds the constant-prevalence Brier score.",
+  "calibration_method": "Logistic sigmoid on clipped logit probabilities, C=1000000, max_iter=1000, tol=1e-8; no class weighting. Clip only for stable logit at epsilon=1e-6. At most three calibration variants.",
+  "calibration_validation": "Within each outer training partition generate inner 3-fold OOF probabilities, fit sigmoid on those scores/labels, and apply to the disjoint outer validation probabilities. No outer validation label enters either base fit or its calibration fit.",
+  "calibration_acceptance": "Accept only if cross-fitted 2013 sigmoid probabilities strictly improve both Brier score and log loss over the candidate raw OOF values and all slopes, including final slope, are positive. Otherwise retain raw only.",
+  "calibration_final_mapping": "Fit final sigmoid on full-2013 raw OOF probabilities and labels; apply to full-2013 refit predictions on 2014. Freeze coefficients and thresholds before evaluation.",
+  "reliability_bins": 10,
+  "probability_logit_epsilon": 0.000001,
+  "metric_tolerance": 1e-12,
+  "replay": "Repeat all accepted model configurations, CV, selection, thresholds and calibration in a fresh process.",
+  "stop": "No additional experiments after observing new 2014 outputs; no 2015, SHAP, final selection, design or deployment."
+}

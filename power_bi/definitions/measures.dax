@@ -1,0 +1,51 @@
+-- All resolved sampled DEVELOPMENT loans in the current year/month, purpose and ownership context.
+'FactPortfolio'[Total historical loans] = COALESCE(SUM(FactPortfolio[LoanCount]), 0)
+-- Format: #,0
+
+-- Observed Fully Paid outcomes, not a model prediction.
+'FactPortfolio'[Fully Paid loans] = COALESCE(SUM(FactPortfolio[FullyPaidCount]), 0)
+-- Format: #,0
+
+-- Observed Charged Off outcomes, not a model prediction.
+'FactPortfolio'[Charged Off loans] = COALESCE(SUM(FactPortfolio[ChargedOffCount]), 0)
+-- Format: #,0
+
+-- Observed Charged Off / all resolved loans in identical filter context; BLANK when denominator is zero.
+'FactPortfolio'[Historical charge-off rate] = DIVIDE([Charged Off loans], [Total historical loans])
+-- Format: 0.00%
+
+-- Count within this financial display band and the shared calendar/purpose/ownership filters. Never add across the four facts.
+'FactAmount'[Amount distribution loans] = COALESCE(SUM(FactAmount[LoanCount]), 0)
+-- Format: #,0
+
+-- Observed Charged Off count within this display band.
+'FactAmount'[Amount Charged Off loans] = COALESCE(SUM(FactAmount[ChargedOffCount]), 0)
+-- Format: #,0
+
+-- Within-band historical outcome rate; BLANK for an empty band.
+'FactAmount'[Amount charge-off rate] = DIVIDE([Amount Charged Off loans], [Amount distribution loans])
+-- Format: 0.00%
+
+-- Count within this financial display band and the shared calendar/purpose/ownership filters. Never add across the four facts.
+'FactIncome'[Income distribution loans] = COALESCE(SUM(FactIncome[LoanCount]), 0)
+-- Format: #,0
+
+-- Observed Charged Off count within this display band.
+'FactIncome'[Income Charged Off loans] = COALESCE(SUM(FactIncome[ChargedOffCount]), 0)
+-- Format: #,0
+
+-- Within-band historical outcome rate; BLANK for an empty band.
+'FactIncome'[Income charge-off rate] = DIVIDE([Income Charged Off loans], [Income distribution loans])
+-- Format: 0.00%
+
+-- Count within this financial display band and the shared calendar/purpose/ownership filters. Never add across the four facts.
+'FactDTI'[DTI distribution loans] = COALESCE(SUM(FactDTI[LoanCount]), 0)
+-- Format: #,0
+
+-- Observed Charged Off count within this display band.
+'FactDTI'[DTI Charged Off loans] = COALESCE(SUM(FactDTI[ChargedOffCount]), 0)
+-- Format: #,0
+
+-- Within-band historical outcome rate; BLANK for an empty band.
+'FactDTI'[DTI charge-off rate] = DIVIDE([DTI Charged Off loans], [DTI distribution loans])
+-- Format: 0.00%

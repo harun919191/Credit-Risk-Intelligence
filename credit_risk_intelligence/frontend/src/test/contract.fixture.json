@@ -1,0 +1,110 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "annual_inc": {
+      "description": "Self-reported annual income; provisional historical USD.",
+      "exclusiveMinimum": 0,
+      "title": "Annual Inc",
+      "type": "number"
+    },
+    "emp_length": {
+      "anyOf": [
+        {
+          "enum": [
+            "< 1 year",
+            "1 year",
+            "2 years",
+            "3 years",
+            "4 years",
+            "5 years",
+            "6 years",
+            "7 years",
+            "8 years",
+            "9 years",
+            "10+ years"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Emp Length"
+    },
+    "home_ownership": {
+      "enum": [
+        "MORTGAGE",
+        "OWN",
+        "RENT"
+      ],
+      "title": "Home Ownership",
+      "type": "string"
+    },
+    "purpose": {
+      "enum": [
+        "car",
+        "credit_card",
+        "debt_consolidation",
+        "home_improvement",
+        "house",
+        "major_purchase",
+        "medical",
+        "moving",
+        "other",
+        "renewable_energy",
+        "small_business",
+        "vacation",
+        "wedding"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "loan_amnt": {
+      "description": "Final accepted amount before funding; not original request or funded amount. Provisional historical USD.",
+      "exclusiveMinimum": 0,
+      "title": "Loan Amnt",
+      "type": "number"
+    },
+    "dti": {
+      "description": "Historical-style existing monthly debt payments / self-reported monthly income, excluding mortgage and requested loan, in percentage points. 18.5 means 18.5%.",
+      "minimum": 0,
+      "title": "Dti",
+      "type": "number"
+    }
+  },
+  "required": [
+    "annual_inc",
+    "emp_length",
+    "home_ownership",
+    "purpose",
+    "loan_amnt",
+    "dti"
+  ],
+  "title": "F6Predictors",
+  "type": "object",
+  "x-contract-id": "f6-prefunding-academic-v1",
+  "x-approval-status": "PROVISIONAL_ACADEMIC_PROTOTYPE_ONLY",
+  "x-currency": "USD provisional historical",
+  "x-dti-unit": "percentage_points",
+  "x-support-policy-id": "f6-train2013-envelope-v1",
+  "x-supported-ranges": {
+    "annual_inc": [
+      6000,
+      1300000
+    ],
+    "loan_amnt": [
+      1000,
+      35000
+    ],
+    "dti": [
+      0,
+      34.98
+    ]
+  },
+  "x-request-context": {
+    "currency": "USD",
+    "dti_unit": "percentage_points",
+    "decision_point": "final_pre_funding"
+  },
+  "x-approval-reference": "Explicit user F6 React/FastAPI integration authorisation, 18 October 2026; not banking validity or production release"
+}

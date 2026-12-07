@@ -1,0 +1,5 @@
+{
+  "version": "consolidated-local-paths-v1",
+  "external_database_root": "../persistence_m3_2026-10-18/database",
+  "database_state_relocation_authorised": false
+}

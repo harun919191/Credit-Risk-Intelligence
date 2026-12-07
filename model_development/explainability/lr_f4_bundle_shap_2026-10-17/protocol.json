@@ -1,0 +1,20 @@
+{
+ "status": "research_candidate_only_not_release_approved",
+ "model": "exact historical LogisticRegression_F4 unweighted",
+ "features": ["annual_inc", "emp_length", "home_ownership", "purpose"],
+ "training": "All 18406 verified 2013 records; no 2014 fitting; historical seed and parameters unchanged",
+ "calibration": "none",
+ "classification_policy": "Historical 0.5 reproduction only; no approved runtime policy",
+ "shap_algorithm": "Exact empirical interventional source-feature Shapley values, all 16 coalitions, identity probability output",
+ "background_year": 2013,
+ "background_n": 128,
+ "background_seed": 20261017,
+ "verification_n_per_year": 16,
+ "verification_seed": 20261018,
+ "samples": "Without replacement, no outcome-dependent selection; query records disjoint from background. In-memory numerical checks only, no permanent demonstration catalogue or loan records exported.",
+ "independent_check": "All 24 source-feature permutations; separate per-query coalition batching versus combined batch; fresh-process replay",
+ "proposed_reconstruction_absolute_tolerance": 1e-10,
+ "tolerance_status": "Numerical engineering proposal only, not approved SRS or release acceptance",
+ "no_runtime_contract_approval": true,
+ "no_final_model_selection": true
+}

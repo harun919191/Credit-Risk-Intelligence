@@ -1,0 +1,1273 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "M31882 provisional F6/F4 local assessment API",
+    "version": "2.0.0-academic",
+    "description": "F6 final pre-funding review with explicit USD/percentage-point context and conservative 2013 support gate; protected F4 fallback. No lending decisions or persistence."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "paths": {
+    "/api/v1/health/live": {
+      "get": {
+        "operationId": "getLiveness",
+        "responses": {
+          "200": {
+            "description": "Process responds; not model readiness",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "live": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "live"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "operationId": "getReadiness",
+        "responses": {
+          "200": {
+            "description": "Approved assets ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Release gates unresolved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "operationId": "listModels",
+        "responses": {
+          "200": {
+            "description": "Sanitised registry, possibly empty",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ModelMetadata"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/{bundle_id}/global-explanation": {
+      "get": {
+        "operationId": "getGlobalExplanation",
+        "parameters": [
+          {
+            "name": "bundle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Approved precomputed development summary; never fit on request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalExplanation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contracts/{contract_id}": {
+      "get": {
+        "operationId": "getContract",
+        "parameters": [
+          {
+            "name": "contract_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Draft or approved schema explicitly labelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractMetadata"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases": {
+      "get": {
+        "operationId": "listApprovedCases",
+        "responses": {
+          "200": {
+            "description": "Approved development cases only; empty until separately approved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CaseSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assessments": {
+      "post": {
+        "operationId": "assessApplicant",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssessmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Complete probability/class/explanation; saved flag explicit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Structural validation or unsupported 2013 training-support input. No lending rejection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assessments/{assessment_id}": {
+      "get": {
+        "operationId": "getSavedAssessment",
+        "parameters": [
+          {
+            "name": "assessment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retained result under original versions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error; no fabricated result and no sensitive raw input echoed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProposedF4": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "annual_inc": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Finite positive JSON number, provisional historical USD; no strings/booleans and no invented universal maximum."
+          },
+          "emp_length": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "< 1 year",
+              "1 year",
+              "2 years",
+              "3 years",
+              "4 years",
+              "5 years",
+              "6 years",
+              "7 years",
+              "8 years",
+              "9 years",
+              "10+ years",
+              null
+            ],
+            "description": "Exact trained employment band or explicit JSON null for unknown; null maps to historical missing category."
+          },
+          "home_ownership": {
+            "type": "string",
+            "enum": [
+              "MORTGAGE",
+              "OWN",
+              "RENT"
+            ],
+            "description": "Only the three trained exact codes. OTHER and unseen categories rejected."
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "car",
+              "credit_card",
+              "debt_consolidation",
+              "home_improvement",
+              "house",
+              "major_purchase",
+              "medical",
+              "moving",
+              "other",
+              "renewable_energy",
+              "small_business",
+              "vacation",
+              "wedding"
+            ]
+          }
+        },
+        "required": [
+          "annual_inc",
+          "emp_length",
+          "home_ownership",
+          "purpose"
+        ],
+        "x-approval-status": "PROVISIONAL_ACADEMIC_PROTOTYPE_ONLY",
+        "x-contract-id": "f4-academic-prototype-v1",
+        "x-gates": [
+          "MA-01 source/timing",
+          "MA-04 currency/domain/missingness"
+        ],
+        "x-currency": "historical USD provisional pending source verification",
+        "x-employment-unknown": "JSON null maps explicitly to historical __MISSING__; no string aliases",
+        "x-approval-reference": "Explicit user authorisation for first shared inference/FastAPI milestone; not production or regulatory approval"
+      },
+      "ManualRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "const": "manual"
+          },
+          "bundle_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "contract_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "predictors": {
+            "$ref": "#/components/schemas/ProposedF4"
+          }
+        },
+        "required": [
+          "mode",
+          "bundle_id",
+          "contract_id",
+          "predictors"
+        ]
+      },
+      "HistoricalRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "const": "historical"
+          },
+          "bundle_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "contract_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "case_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "mode",
+          "bundle_id",
+          "contract_id",
+          "case_id"
+        ]
+      },
+      "AssessmentRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ManualRequest"
+          },
+          {
+            "$ref": "#/components/schemas/HistoricalRequest"
+          },
+          {
+            "$ref": "#/components/schemas/F6Request"
+          }
+        ],
+        "description": "Strict F4 or F6 manual envelope selected by bundle_id; both use mode=manual, so a mode-only discriminator would be ambiguous. Historical mode remains unavailable without an approved catalogue."
+      },
+      "Contribution": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "feature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+            "description": "Exact source predictor key from the approved versioned contract; syntax alone is not admission."
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "feature",
+          "value"
+        ]
+      },
+      "Explanation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "explainer_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "background_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "output_scale": {
+            "const": "final_probability"
+          },
+          "base_value": {
+            "type": "number"
+          },
+          "output_value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "contributions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Contribution"
+            },
+            "minItems": 1
+          },
+          "reconstruction_tolerance": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "contract_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "contract_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "explainer_id",
+          "background_id",
+          "output_scale",
+          "base_value",
+          "output_value",
+          "contributions",
+          "reconstruction_tolerance",
+          "contract_id",
+          "contract_sha256"
+        ],
+        "x-invariants": [
+          "Contract ID/hash equals the registered bundle contract and outer result contract",
+          "Contribution feature keys equal the approved contract predictor keys exactly once each, including zero-valued contributions",
+          "All numerical values are finite",
+          "base_value plus contribution sum reconstructs output_value within approved tolerance",
+          "output_value equals returned final probability including approved calibration",
+          "Cross-document key membership, key uniqueness, versions and arithmetic are server-side semantic checks, not JSON Schema admission"
+        ]
+      },
+      "AssessmentResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assessment_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "historical"
+            ]
+          },
+          "bundle_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "contract_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "policy_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "predicted_class": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 250
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "minItems": 1
+          },
+          "input_context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "currency",
+              "dti_unit",
+              "decision_point",
+              "support_policy_id"
+            ],
+            "properties": {
+              "currency": {
+                "const": "USD"
+              },
+              "dti_unit": {
+                "const": "percentage_points"
+              },
+              "decision_point": {
+                "const": "final_pre_funding"
+              },
+              "support_policy_id": {
+                "const": "f6-train2013-envelope-v1"
+              }
+            }
+          }
+        },
+        "required": [
+          "request_id",
+          "assessment_id",
+          "mode",
+          "bundle_id",
+          "contract_id",
+          "policy_id",
+          "probability",
+          "predicted_class",
+          "threshold",
+          "explanation",
+          "saved",
+          "warnings",
+          "limitations"
+        ],
+        "x-invariants": [
+          "Positive class is Charged Off=1",
+          "Class is int(probability >= threshold)",
+          "All numbers finite",
+          "No approval/rejection or observed label",
+          "saved=false means retrieval not guaranteed"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "field_errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string",
+                  "maxLength": 250
+                }
+              },
+              "required": [
+                "path",
+                "message"
+              ]
+            }
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "request_id",
+          "code",
+          "message",
+          "field_errors",
+          "retryable"
+        ]
+      },
+      "Readiness": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ready": {
+            "type": "boolean"
+          },
+          "gates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ready",
+          "gates"
+        ]
+      },
+      "ModelMetadata": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bundle_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "contract_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "feature_set": {
+            "type": "string",
+            "enum": [
+              "F4",
+              "F6",
+              "F14"
+            ]
+          },
+          "serving_approved": {
+            "type": "boolean"
+          },
+          "qualification": {
+            "type": "string"
+          },
+          "policy_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "threshold": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "explainer_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "algorithm": {
+            "type": "string",
+            "enum": [
+              "LogisticRegression",
+              "RandomForest",
+              "XGBoost"
+            ]
+          }
+        },
+        "required": [
+          "bundle_id",
+          "contract_id",
+          "feature_set",
+          "serving_approved",
+          "qualification",
+          "policy_id",
+          "threshold",
+          "explainer_id",
+          "algorithm"
+        ]
+      },
+      "ContractMetadata": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "approval_status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "approved",
+              "withdrawn"
+            ]
+          },
+          "schema": {
+            "type": "object"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schema_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "predictor_keys": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+              "description": "Exact source predictor key from the approved versioned contract; syntax alone is not admission."
+            }
+          }
+        },
+        "required": [
+          "contract_id",
+          "approval_status",
+          "schema",
+          "limitations",
+          "schema_sha256",
+          "predictor_keys"
+        ],
+        "x-invariants": [
+          "Predictor keys and order agree with the schema and registered bundle",
+          "Schema hash covers the immutable contract under a documented canonicalisation rule",
+          "Draft metadata is not serving approval"
+        ]
+      },
+      "GlobalExplanation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bundle_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "explainer_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "background_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "population_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "output_scale": {
+            "const": "final_probability"
+          },
+          "mean_absolute_contributions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "feature": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+                  "description": "Exact source predictor key from the approved versioned contract; syntax alone is not admission."
+                },
+                "mean_absolute_value": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "feature",
+                "mean_absolute_value"
+              ]
+            },
+            "minItems": 1
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contract_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "contract_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "bundle_id",
+          "explainer_id",
+          "background_id",
+          "population_id",
+          "output_scale",
+          "mean_absolute_contributions",
+          "limitations",
+          "contract_id",
+          "contract_sha256"
+        ],
+        "x-invariants": [
+          "Feature keys equal the registered approved contract keys exactly once each",
+          "Contract ID/hash, bundle and explainer identities agree",
+          "Finite nonnegative means computed offline on the declared approved development population",
+          "A compatible schema does not approve F6/F14 or a deployment release"
+        ]
+      },
+      "CaseSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contract_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "partition": {
+            "const": "development"
+          },
+          "approval_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "case_id",
+          "contract_id",
+          "label",
+          "partition",
+          "approval_reference"
+        ]
+      },
+      "F6Predictors": {
+        "additionalProperties": false,
+        "properties": {
+          "annual_inc": {
+            "description": "Self-reported annual income; provisional historical USD.",
+            "exclusiveMinimum": 0,
+            "title": "Annual Inc",
+            "type": "number"
+          },
+          "emp_length": {
+            "anyOf": [
+              {
+                "enum": [
+                  "< 1 year",
+                  "1 year",
+                  "2 years",
+                  "3 years",
+                  "4 years",
+                  "5 years",
+                  "6 years",
+                  "7 years",
+                  "8 years",
+                  "9 years",
+                  "10+ years"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emp Length"
+          },
+          "home_ownership": {
+            "enum": [
+              "MORTGAGE",
+              "OWN",
+              "RENT"
+            ],
+            "title": "Home Ownership",
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "car",
+              "credit_card",
+              "debt_consolidation",
+              "home_improvement",
+              "house",
+              "major_purchase",
+              "medical",
+              "moving",
+              "other",
+              "renewable_energy",
+              "small_business",
+              "vacation",
+              "wedding"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "loan_amnt": {
+            "description": "Final accepted amount before funding; not original request or funded amount. Provisional historical USD.",
+            "exclusiveMinimum": 0,
+            "title": "Loan Amnt",
+            "type": "number"
+          },
+          "dti": {
+            "description": "Historical-style existing monthly debt payments / self-reported monthly income, excluding mortgage and requested loan, in percentage points. 18.5 means 18.5%.",
+            "minimum": 0,
+            "title": "Dti",
+            "type": "number"
+          }
+        },
+        "required": [
+          "annual_inc",
+          "emp_length",
+          "home_ownership",
+          "purpose",
+          "loan_amnt",
+          "dti"
+        ],
+        "title": "F6Predictors",
+        "type": "object",
+        "x-support-ranges": {
+          "annual_inc": [
+            6000,
+            1300000
+          ],
+          "loan_amnt": [
+            1000,
+            35000
+          ],
+          "dti": [
+            0,
+            34.98
+          ]
+        }
+      },
+      "F6Request": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "const": "manual",
+            "title": "Mode",
+            "type": "string"
+          },
+          "bundle_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Bundle Id",
+            "type": "string"
+          },
+          "contract_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Contract Id",
+            "type": "string"
+          },
+          "policy_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Policy Id",
+            "type": "string"
+          },
+          "explainer_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Explainer Id",
+            "type": "string"
+          },
+          "background_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Background Id",
+            "type": "string"
+          },
+          "currency": {
+            "const": "USD",
+            "title": "Currency",
+            "type": "string"
+          },
+          "dti_unit": {
+            "const": "percentage_points",
+            "title": "Dti Unit",
+            "type": "string"
+          },
+          "predictors": {
+            "$ref": "#/components/schemas/F6Predictors"
+          }
+        },
+        "required": [
+          "mode",
+          "bundle_id",
+          "contract_id",
+          "policy_id",
+          "explainer_id",
+          "background_id",
+          "currency",
+          "dti_unit",
+          "predictors"
+        ],
+        "title": "F6Request",
+        "type": "object"
+      }
+    }
+  },
+  "x-release-gates": {
+    "serving-approved": false,
+    "final-model": null,
+    "final-threshold": null,
+    "final-contract": null,
+    "explainer": null,
+    "case-catalogue": null
+  },
+  "x-runtime-rules": [
+    "Reject duplicate JSON keys and nonstandard NaN/Infinity tokens before schema validation",
+    "Use strict numeric types, reject boolean/string coercion",
+    "Body-size limit and explanation deadline require reviewed configuration",
+    "Registry IDs resolve only trusted local files, not client paths",
+    "F4 schema is provisional; successful assessments disabled pending release approval",
+    "No runtime fitting, holdout access or automatic policy selection",
+    "Validate local/global explanation keys against the immutable registered contract, not client-supplied names or a hard-coded four-feature enum",
+    "Reject duplicate contribution feature keys, missing/extra keys and contract ID/hash mismatches",
+    "LR+F4 candidate approval does not select a threshold or close any release gate"
+  ],
+  "x-initial-integration-candidate": {
+    "algorithm": "LogisticRegression",
+    "feature_set": "F4",
+    "approval_date": "2026-10-16",
+    "approval_scope": "initial integration candidate only",
+    "serving_approved": false
+  },
+  "x-runtime-admission": {
+    "initial_candidate": "LogisticRegression/F4",
+    "automatic_admission": false,
+    "F6": "qualified_research_only",
+    "F14": "qualified_research_only",
+    "required": [
+      "approved predictor contract and provenance",
+      "approved fitted bundle export",
+      "approved threshold/policy and probability semantics",
+      "matched approved explainer/background/tolerance",
+      "explicit serving approval"
+    ]
+  }
+}

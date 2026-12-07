@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 32" width="656" height="32" role="img" aria-labelledby="stack-title">
+  <title id="stack-title">Python and scikit-learn, React and TypeScript, FastAPI, PostgreSQL, Power BI</title>
+  <g stroke="#b4cbd4" fill="#edf4f7">
+    <rect x="1" y="1" width="176" height="30" rx="8"/>
+    <rect x="185" y="1" width="174" height="30" rx="8"/>
+    <rect x="367" y="1" width="84" height="30" rx="8"/>
+    <rect x="459" y="1" width="109" height="30" rx="8"/>
+    <rect x="576" y="1" width="79" height="30" rx="8"/>
+  </g>
+  <g fill="#153844" font-family="system-ui, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <text x="89" y="21">Python · scikit-learn</text>
+    <text x="272" y="21">React · TypeScript</text>
+    <text x="409" y="21">FastAPI</text>
+    <text x="513.5" y="21">PostgreSQL</text>
+    <text x="615.5" y="21">Power BI</text>
+  </g>
+</svg>

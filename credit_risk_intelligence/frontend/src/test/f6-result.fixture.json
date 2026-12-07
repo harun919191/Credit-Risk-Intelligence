@@ -1,0 +1,67 @@
+{
+  "request_id": "0598e7f8-fde8-49a3-a759-f591ef7e72b0",
+  "assessment_id": "b5e07281-68a6-45f8-873f-d04b85e4bef4",
+  "mode": "manual",
+  "bundle_id": "lr-f6-academic-prototype-v1",
+  "contract_id": "f6-prefunding-academic-v1",
+  "policy_id": "lr-f6-oof2013-review10-experimental-v1",
+  "probability": 0.1883090242721512,
+  "predicted_class": 1,
+  "threshold": 0.17784334219737416,
+  "explanation": {
+    "explainer_id": "exact-f6-probability-v1",
+    "background_id": "development-2013-f6-128-seed20261017-v1",
+    "output_scale": "final_probability",
+    "base_value": 0.12328586623424176,
+    "output_value": 0.1883090242721512,
+    "contributions": [
+      {
+        "feature": "annual_inc",
+        "value": 0.01237666039843594
+      },
+      {
+        "feature": "emp_length",
+        "value": 0.02793223880535923
+      },
+      {
+        "feature": "home_ownership",
+        "value": 0.021168297485327565
+      },
+      {
+        "feature": "purpose",
+        "value": -0.0009500613932602407
+      },
+      {
+        "feature": "loan_amnt",
+        "value": -0.0010785897152014107
+      },
+      {
+        "feature": "dti",
+        "value": 0.005574612457248362
+      }
+    ],
+    "reconstruction_tolerance": 1e-10,
+    "contract_id": "f6-prefunding-academic-v1",
+    "contract_sha256": "dcd75b1a8781db39702c6331650a518437cd227c18c6c8719c6c773135a2e00a"
+  },
+  "input_context": {
+    "currency": "USD",
+    "dti_unit": "percentage_points",
+    "decision_point": "final_pre_funding",
+    "support_policy_id": "f6-train2013-envelope-v1"
+  },
+  "saved": false,
+  "warnings": [
+    "Persistence is disabled; no saved assessment or restart-safe retry recovery."
+  ],
+  "limitations": [
+    "Provisional localhost academic prototype for synthetic manual inputs and final pre-funding review; no production or bank-suitability claim.",
+    "Uncalibrated historical Charged Off probability; experimental research-derived flag is human review support, not lending approval or rejection.",
+    "Loan amount means final accepted amount before funding; historical listed-amount capture timing is not proven and it is not automatically original requested or funded amount.",
+    "Currency is provisional historical USD. Source acquisition/version/licence, snapshot timing and DTI component/percentage equivalence remain unresolved.",
+    "DTI is existing eligible monthly debt-payment-to-self-reported-monthly-income in percentage points, excluding mortgage and requested loan; not debt balance.",
+    "The 2013 nominal 10% threshold does not guarantee 10% future workload or establish an optimal lending policy.",
+    "Conservative 2013 training-support gate rejects unsupported inputs without making a lending decision; historical 2014 validation used the full development population.",
+    "Exact finite-background marginal/interventional Shapley values explain associations, may break dependence and imply no causal or fairness guarantee."
+  ]
+}

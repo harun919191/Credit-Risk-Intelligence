@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "annual_inc": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Finite positive JSON number, provisional historical USD; no strings/booleans and no invented universal maximum."
+    },
+    "emp_length": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "< 1 year",
+        "1 year",
+        "2 years",
+        "3 years",
+        "4 years",
+        "5 years",
+        "6 years",
+        "7 years",
+        "8 years",
+        "9 years",
+        "10+ years",
+        null
+      ],
+      "description": "Exact trained employment band or explicit JSON null for unknown; null maps to historical missing category."
+    },
+    "home_ownership": {
+      "type": "string",
+      "enum": [
+        "MORTGAGE",
+        "OWN",
+        "RENT"
+      ],
+      "description": "Only the three trained exact codes. OTHER and unseen categories rejected."
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "car",
+        "credit_card",
+        "debt_consolidation",
+        "home_improvement",
+        "house",
+        "major_purchase",
+        "medical",
+        "moving",
+        "other",
+        "renewable_energy",
+        "small_business",
+        "vacation",
+        "wedding"
+      ]
+    }
+  },
+  "required": [
+    "annual_inc",
+    "emp_length",
+    "home_ownership",
+    "purpose"
+  ],
+  "x-approval-status": "PROVISIONAL_ACADEMIC_PROTOTYPE_ONLY",
+  "x-contract-id": "f4-academic-prototype-v1",
+  "x-gates": [
+    "MA-01 source/timing",
+    "MA-04 currency/domain/missingness"
+  ],
+  "x-currency": "historical USD provisional pending source verification",
+  "x-employment-unknown": "JSON null maps explicitly to historical __MISSING__; no string aliases",
+  "x-approval-reference": "Explicit user authorisation for first shared inference/FastAPI milestone; not production or regulatory approval"
+}

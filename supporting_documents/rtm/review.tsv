@@ -1,0 +1,29 @@
+M31882 requirements review V3		
+19 October 2026. 36 baseline requirements retained. Current evidence in RTM M:R; formal acceptance remains separate.		
+Category	Count	Historical parent and newly approved detailed priorities
+User	3	
+Functional	16	
+Non-functional	10	
+Optional	3	
+Scope exclusion	4	
+Total requirements	36	
+Priority	Count	
+Must Have	24	
+Should Have	5	
+Could Have	3	
+Won't Have	4	
+Newly approved detailed priorities	15	
+Both interface modes	Manual entry and preloaded historical cases; one validated inference pipeline.	
+Source code	Controlling evidence	
+P	Approved proposal: intended users, objectives, scope, deliverables and success criteria. O1–O12 match proposal/report numbering.	
+WB	Approved workbook, MoSCoW Scope!A4:D20; exact row links are recorded in RTM.	
+E	Frozen Stage 4C checkpoint, final decision and open-gates registers.	
+L	Locked Chapter 2 and literature search log/evidence matrix.	
+U	User Chapter 4 decisions: both modes and shared-inference safeguards; all 15 detailed priorities approved 14 October 2026.	
+State	14 October current-state master and sample-provenance record: completed relationship, not final modelling approval.	
+Open decision	Required resolution	
+D1–D2	Final field contract and permitted demonstration pool/partition-isolation policy. No cases selected.	
+D3	Model/threshold/calibration protocol, comparison tolerance and justified latency target.	
+D4 fallback selection	Document any selected workbook fallback and its effect on requirements. Priority approval is complete; no fallback is implemented.	
+Revision history	V1: initial requirements review. V2 14 October 2026: 15 detailed priorities approved; wording, acceptance conditions and workbook classifications preserved.
+Maintenance	Update SRS/RTM at meaningful milestones or material decisions. Authorised technical phases generate report-ready evidence; each phase requires separate approval.
