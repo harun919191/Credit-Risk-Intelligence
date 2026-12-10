@@ -5,8 +5,9 @@ import os
 for key in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:os.environ[key]='1'
 import argparse,hashlib,importlib.metadata,json,platform,shutil,time,tracemalloc,warnings,itertools
 from pathlib import Path
-BASE=Path(__file__).resolve().parent;PRIOR=BASE.parent/'baseline_2026-10-15';IMPROVEMENT=BASE.parent/'improvement_2026-10-15'
-sys.path.insert(0,str(PRIOR/'.runtime'));sys.path.insert(0,str(PRIOR))
+BASE=Path(__file__).resolve().parent
+BASELINE_SOURCE=BASE.parents[1]/'baselines/baseline_2026-10-15'
+sys.path.insert(0,str(BASELINE_SOURCE/'.runtime'));sys.path.insert(0,str(BASELINE_SOURCE))
 import baseline as b
 import numpy as np
 import pandas as pd
@@ -16,13 +17,16 @@ from threadpoolctl import threadpool_limits
 import research_inference as inference
 import exact_probability_shap as shap_exact
 from inspect_controls import PATHS,sha
+# Frozen evidence uses the original milestone layout outside this clone.
+HISTORY=b.ROOT/'07_CODE_AND_NOTEBOOKS'
+PRIOR=HISTORY/'baseline_2026-10-15';IMPROVEMENT=HISTORY/'improvement_2026-10-15'
 FEATURES=inference.FEATURES
 PROTOCOL=json.loads((BASE/'protocol.json').read_text())
 
 def save(path,value):b.write_json(path,value)
 def json_hash(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 def tree_hashes():
-    return {str(p.relative_to(BASE.parent)):sha(p) for folder in [PRIOR,IMPROVEMENT] for p in sorted(folder.rglob('*')) if p.is_file()}
+    return {str(p.relative_to(HISTORY)):sha(p) for folder in [PRIOR,IMPROVEMENT] for p in sorted(folder.rglob('*')) if p.is_file()}
 
 def projected_read(path,columns):
     expected={b.MEMBER.resolve():b.MEMBER_COLUMNS,b.RAW.resolve():FEATURES+['issue_d','loan_status']}
@@ -79,6 +83,11 @@ def process_memory():
     return {'available':bool(ok),'resident_bytes':c.WorkingSetSize,'process_lifetime_peak_resident_bytes':c.PeakWorkingSetSize}
 
 def main(run):
+    for path in [BASE/'control_inspection.json', PRIOR/'outputs/run1/results.json',
+                 PRIOR/'outputs/run2/results.json', PRIOR/'outputs/run1/environment.json',
+                 PRIOR/'baseline.py', PRIOR/'requirements.lock.txt', IMPROVEMENT]:
+        if not path.exists():
+            raise FileNotFoundError(f'Missing controlled research prerequisite: {path}')
     out=BASE/'outputs'/run;out.mkdir(parents=True,exist_ok=False)
     def emit(msg):print(msg,flush=True);log.write(msg+'\n');log.flush()
     log=(out/'execution.log').open('w',encoding='utf-8')

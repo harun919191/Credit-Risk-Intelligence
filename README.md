@@ -9,7 +9,7 @@ BSc (Hons) Data Science and Analytics · M31882 Individual Project (Engineering)
 
 ![Technology stack: Python and scikit-learn, React and TypeScript, FastAPI, PostgreSQL and Power BI](screenshots/technology-stack.svg)
 
-**[Academic release v1.0-fyp-submission](https://github.com/harun919191/Credit-Risk-Intelligence/releases/tag/v1.0-fyp-submission)** · **[Quick Start and verified tests](#quick-start)**
+**[Academic release v1.0.1-fyp-submission](https://github.com/harun919191/Credit-Risk-Intelligence/releases/tag/v1.0.1-fyp-submission)** · **[Quick Start and verified tests](#quick-start)**
 
 [Quick Start](#quick-start) · [Application showcase](#application-showcase) · [Model development](#model-development) · [Architecture](#architecture) · [Evaluation results](#evaluation-results) · [Academic release](#academic-release)
 
@@ -21,15 +21,16 @@ The research question was whether a practical historical feature set could suppo
 
 **Explore in the browser.** View the fictional assessment and its explanation, then follow the links to the inference pathway, database schema, modelling source and reported evaluation. This source snapshot includes genuine implementation and selected evidence. Full localhost operation requires the original authorised runtime assets.
 
-**Run the verified frontend checks.** In an isolated Windows copy of the screened snapshot, **36 tests passed and zero failed** in two files. Vitest 5.0.5 reported 1.49 seconds on the confirmation run using Node.js 24.22.1 and pnpm 11.25.0. From the repository root, run:
+**Run the verified frontend checks.** In an isolated Windows copy of the screened snapshot, **36 tests passed and zero failed** in two files. Vitest 5.0.5 reported 14.42 seconds on the correction-release run using Node.js 24.22.1 and pnpm 11.25.0. From the repository root, run:
 
 ```powershell
 Set-Location .\credit_risk_intelligence\frontend
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm exec vitest run src/contract.test.ts src/api.test.ts
+pnpm exec tsc --noEmit --pretty false
 ```
 
-The install uses the checked-in lockfile and a package registry with lifecycle scripts disabled. The tests use fictional manual input, saved fictional responses and a mock API transport. They verify input rejection, request shape, response identity, threshold and Shapley consistency, and transport failure without starting a backend or accessing project data or services. This isolated run is separate from the original M6 verification below.
+TypeScript 7.0.2 completed the no-emit check. The install uses the checked-in lockfile and a package registry with lifecycle scripts disabled. The tests use fictional manual input, saved fictional responses and a mock API transport. They verify input rejection, request shape, response identity, threshold and Shapley consistency, and transport failure without starting a backend or accessing project data or services. This isolated run is separate from the original M6 verification below.
 
 **Full application and launchers.** On the controlled workstation, `Start-FYP.cmd` starts React at `127.0.0.1:5173` and FastAPI at `127.0.0.1:8000/api/v1`. `Stop-FYP.cmd` stops the owned processes. Saving is off by default and requires per-assessment opt-in. The original launcher relies on the pinned runtimes, verified fitted models, sealed assets and the configured local PostgreSQL infrastructure. Full application execution, integration tests, Power BI refresh and research reruns require omitted assets and are unsupported from this snapshot. [Launcher and dependency notes](credit_risk_intelligence/README.md)
 
@@ -133,4 +134,4 @@ The snapshot shares selected methods, genuine software source, documentation and
 
 ## Academic release
 
-Use the version-specific release to cite or download the academic snapshot. The release notes link to its exact commit so the academic reference can remain fixed as later portfolio work evolves. [Download or browse the academic release](https://github.com/harun919191/Credit-Risk-Intelligence/releases/tag/v1.0-fyp-submission)
+Use the version-specific release to cite or download the academic snapshot. The release notes link to its exact commit so the academic reference can remain fixed as later portfolio work evolves. [Corrected academic release](https://github.com/harun919191/Credit-Risk-Intelligence/releases/tag/v1.0.1-fyp-submission) · [Original academic release](https://github.com/harun919191/Credit-Risk-Intelligence/releases/tag/v1.0-fyp-submission)

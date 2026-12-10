@@ -68,7 +68,10 @@ def allowed_read(path, columns):
     return pd.read_csv(path, usecols=columns, dtype=str, keep_default_na=False, na_filter=False)[columns]
 
 def load_verified():
-    evidence = json.loads((ROOT/REFERENCES['milestone_evidence']).read_text(encoding='utf-8-sig'))
+    evidence_path = ROOT / REFERENCES['milestone_evidence']
+    if not evidence_path.is_file():
+        raise FileNotFoundError(f'Missing controlled research prerequisite: {evidence_path}')
+    evidence = json.loads(evidence_path.read_text(encoding='utf-8-sig'))
     expected = evidence['preservation']['development_hashes']
     before = {p.name:sha(p) for p in (MEMBER, RAW)}
     require(before == expected, 'DEVELOPMENT hashes do not match Milestone A verified construction identity')

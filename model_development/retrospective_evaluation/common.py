@@ -4,8 +4,8 @@ import os,sys,json,hashlib,time,math,csv
 from datetime import datetime
 from zoneinfo import ZoneInfo
 OUT=Path(__file__).resolve().parent
-APP=OUT.parents[1]
-ROOT=APP.parent.parent
+APP=OUT.parents[1]/'credit_risk_intelligence'
+ROOT=Path(r'C:/FYP_LOCAL_ONLY')
 CONSTRUCTION=ROOT/'06_WORKING_FILES/DATA_READINESS/03_VERIFIED_CONSTRUCTION_2026-10-14'
 RESERVED=CONSTRUCTION/'RESERVED_FINAL_EVALUATION'
 RAW=RESERVED/'sample_raw_audit_only.csv.gz'

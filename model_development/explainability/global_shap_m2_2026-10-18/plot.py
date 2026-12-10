@@ -1,8 +1,12 @@
 """Standalone scientific figures from aggregate data only; isolated plotting environment."""
 from pathlib import Path
 import sys,os,json,hashlib,importlib.metadata
-ROOT=Path(__file__).resolve().parent.parent
-sys.path.insert(0,str(ROOT/'backend'));import integration_bootstrap
+ROOT=Path(__file__).resolve().parent
+BACKEND=ROOT.parents[2]/'credit_risk_intelligence/backend'
+SUMMARY=ROOT/'backend/global_assets/summary.json'
+if not SUMMARY.is_file():
+    raise FileNotFoundError(f'Missing controlled historical summary: {SUMMARY}')
+sys.path.insert(0,str(BACKEND));import integration_bootstrap
 sys.path.insert(0,str(ROOT/'analysis/.plot_runtime'))
 os.environ['MPLCONFIGDIR']=str(ROOT/'analysis/.mplconfig')
 import matplotlib
@@ -10,7 +14,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 import numpy as np
-s=json.loads((ROOT/'backend/global_assets/summary.json').read_text(encoding='utf8'))
+s=json.loads(SUMMARY.read_text(encoding='utf8'))
 features=sorted(s['features'],key=lambda v:-v['mean_abs_pp'])
 labels={'annual_inc':'Annual income','emp_length':'Employment length','home_ownership':'Home ownership','purpose':'Loan purpose','loan_amnt':'Final accepted loan amount','dti':'Historical-style DTI'}
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'svg.hashsalt':s['analysis_id']})
@@ -34,5 +38,5 @@ fig.suptitle('512 random 2013 training-year records; min–max / 5th–95th / IQ
 for suffix in ['png','pdf','svg']:fig.savefig(ROOT/f'figures/global_distributions.{suffix}',dpi=180,bbox_inches='tight')
 plt.close(fig)
 versions={n:importlib.metadata.version(n) for n in ['matplotlib','numpy','contourpy','cycler','fonttools','kiwisolver','pillow','pyparsing','packaging']}
-(ROOT/'figures/plot_environment.json').write_text(json.dumps({'versions':versions,'aggregate_source_sha256':hashlib.sha256((ROOT/'backend/global_assets/summary.json').read_bytes()).hexdigest(),'model_executed':False,'source_records_loaded':False},indent=2),encoding='utf8')
+(ROOT/'figures/plot_environment.json').write_text(json.dumps({'versions':versions,'aggregate_source_sha256':hashlib.sha256(SUMMARY.read_bytes()).hexdigest(),'model_executed':False,'source_records_loaded':False},indent=2),encoding='utf8')
 print(json.dumps({'figures_written':6,'plotting_versions':versions}))

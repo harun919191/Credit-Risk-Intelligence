@@ -2,10 +2,11 @@
 from pathlib import Path
 import sys
 sys.dont_write_bytecode=True
-ROOT=Path(__file__).resolve().parent.parent
-sys.path.insert(0,str(ROOT/'backend'))
+ROOT=Path(__file__).resolve().parent
+BACKEND=ROOT.parents[2]/'credit_risk_intelligence/backend'
+sys.path.insert(0,str(BACKEND))
 import integration_bootstrap
-from integration_bootstrap import BASE,WORKSPACE
+from integration_bootstrap import WORKSPACE
 import hashlib,json,platform,time,ctypes
 import numpy as np
 import pandas as pd

@@ -59,7 +59,7 @@ def main():
     manifest={'analysis_id':c.ID,'summary_sha256':report['summary_sha256'],'accepted_model_registry_sha256':summary['model_registry_sha256'],
         'bundle_id':summary['bundle_id'],'contract_id':summary['contract_id'],'background_id':summary['background_id'],'background_sha256':summary['background_sha256'],
         'protocol_sha256':report['protocol_sha256'],'sample_n':len(prob),'year':2013,'two_fresh_processes_exact_equal':True,
-        'asset_hashes':{n:c.sha(assets/n) for n in ['summary.json','api_schema.json']},'analysis_code_hashes':{n:c.sha(ROOT/'analysis'/n) for n in ['common.py','pilot.py','run.py','verify.py']}}
+        'asset_hashes':{n:c.sha(assets/n) for n in ['summary.json','api_schema.json']},'analysis_code_hashes':{n:c.sha(ROOT/n) for n in ['common.py','pilot.py','run.py','verify.py']}}
     c.write(assets/'manifest.json',manifest)
     (ROOT/'backend/global_trust_anchor.py').write_text('MANIFEST_SHA256 = '+repr(c.sha(assets/'manifest.json'))+'\nSUMMARY_SHA256 = '+repr(report['summary_sha256'])+'\n',encoding='utf8')
     # CSV contains aggregate features only, suitable for the report alongside charts.

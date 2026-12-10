@@ -6,9 +6,9 @@ for key in ['OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEX
     os.environ[key] = '1'
 from pathlib import Path
 BASE = Path(__file__).resolve().parent
-PRIOR = BASE.parent / 'baseline_2026-10-15'
-sys.path.insert(0, str(PRIOR / '.runtime'))
-sys.path.insert(0, str(PRIOR))
+BASELINE_SOURCE = BASE.parents[1] / 'baselines/baseline_2026-10-15'
+sys.path.insert(0, str(BASELINE_SOURCE / '.runtime'))
+sys.path.insert(0, str(BASELINE_SOURCE))
 import argparse
 import hashlib
 import importlib.metadata
@@ -31,6 +31,9 @@ import exact_probability_shap as exact
 FEATURES = inference.FEATURES
 PROTOCOL = json.loads((BASE / 'protocol.json').read_text())
 save = b.write_json
+# Use the original archives for evidence comparisons and recorded hashes.
+HISTORY = b.ROOT / '07_CODE_AND_NOTEBOOKS'
+PRIOR = HISTORY / 'baseline_2026-10-15'
 
 def json_hash(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
@@ -85,6 +88,15 @@ def operating(y, p, threshold):
         'class_sha256': b.digest_array(label.astype('<i8'))}
 
 def main(run):
+    prerequisites = [BASE / 'control_inspection.json', PRIOR / 'baseline.py', PRIOR / 'config.json',
+                     PRIOR / 'outputs/run1/environment.json', PRIOR / 'requirements.lock.txt']
+    for name in ['run1', 'run2']:
+        prerequisites.append(PRIOR / f'outputs/{name}/results.json')
+        for filename in ['frozen_decisions.json', 'validation_results.json']:
+            prerequisites.append(HISTORY / f'improvement_2026-10-15/outputs/{name}/{filename}')
+    for path in prerequisites:
+        if not path.is_file():
+            raise FileNotFoundError(f'Missing controlled research prerequisite: {path}')
     out = BASE / 'outputs' / run; out.mkdir(exist_ok=False)
     def emit(message):
         print(message, flush=True)
@@ -210,7 +222,7 @@ def main(run):
         'records_individual_probabilities_and_attributions_exported': False, 'demonstration_catalogue_created': False}
     save(out / 'shap_feasibility.json', shap)
     # Compare already frozen policies; do NOT call a threshold-selection routine.
-    improvements = BASE.parent / 'improvement_2026-10-15'
+    improvements = HISTORY / 'improvement_2026-10-15'
     comparisons = {}
     for feature_set in ['F4', 'F6']:
         key = f'LogisticRegression_{feature_set}_unweighted'

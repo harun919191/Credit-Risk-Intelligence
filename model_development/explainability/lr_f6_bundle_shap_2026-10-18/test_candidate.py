@@ -3,7 +3,7 @@ import sys
 sys.dont_write_bytecode = True
 from pathlib import Path
 BASE = Path(__file__).resolve().parent
-sys.path.insert(0, str(BASE.parent / 'baseline_2026-10-15/.runtime'))
+sys.path.insert(0, str(BASE.parents[1] / 'baselines/baseline_2026-10-15/.runtime'))
 import copy
 import json
 import unittest

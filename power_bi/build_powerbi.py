@@ -120,7 +120,7 @@ def report():
     return pages
 
 def validate():
-    sys.path.insert(0,str(ROOT.parent/'backend_2026-10-17/.runtime'));import jsonschema
+    sys.path.insert(0,str(ROOT.parent/'credit_risk_intelligence/.runtime/api'));import jsonschema
     registry=json.loads((ROOT/'definitions/schemas/registry.json').read_text());store={url:json.loads((ROOT/'definitions/schemas'/name).read_text()) for url,name in registry.items()}
     checked=0
     for path in [P/'HistoricalPortfolio.pbip',*DEF.rglob('*.json')]:

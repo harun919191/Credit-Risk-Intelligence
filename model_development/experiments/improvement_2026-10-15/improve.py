@@ -9,9 +9,11 @@ import argparse, copy, csv, hashlib, importlib.metadata, json, platform, time, w
 from datetime import datetime, timezone
 from pathlib import Path
 BASE=Path(__file__).resolve().parent
-PRIOR=BASE.parent/'baseline_2026-10-15'
-sys.path.insert(0,str(PRIOR)); sys.path.insert(0,str(PRIOR/'.runtime'))
+BASELINE_SOURCE=BASE.parents[1]/'baselines/baseline_2026-10-15'
+sys.path.insert(0,str(BASELINE_SOURCE)); sys.path.insert(0,str(BASELINE_SOURCE/'.runtime'))
 import baseline as b
+# Original receipts and baseline byte identities are external prerequisites.
+PRIOR=b.ROOT/'07_CODE_AND_NOTEBOOKS/baseline_2026-10-15'
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss, log_loss
@@ -137,6 +139,10 @@ def source_receipt():
     return refs
 
 def execute(run):
+    for name in ['source_review.json', 'baseline.py', 'config.json', 'test_baseline.py', 'TECHNICAL_REPORT.md',
+                 'outputs/run1/results.json', 'outputs/run1/environment.json', 'requirements.lock.txt']:
+        if not (PRIOR/name).is_file():
+            raise FileNotFoundError(f'Missing controlled research prerequisite: {PRIOR/name}')
     out=BASE/'outputs'/run; out.mkdir(parents=True,exist_ok=False)
     log=(out/'execution.log').open('w',encoding='utf-8')
     def emit(msg):
